@@ -90,7 +90,6 @@ def login():
     session.clear()
     session["user_id"] = user["id"]
     session["user_name"] = user["name"]
-    flash(f"Welcome back, {user['name']}.", "success")
     return redirect(url_for("profile"))
 
 
@@ -99,6 +98,47 @@ def logout():
     session.clear()
     flash("You've been signed out.", "success")
     return redirect(url_for("login"))
+
+
+@app.route("/profile")
+def profile():
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    # Sample data — replaced by real queries in Step 5.
+    user = {
+        "name": "Demo User",
+        "email": "demo@spendly.com",
+        "initials": "DU",
+        "member_since": "November 2026",
+    }
+    summary = {"total": 6349.25, "count": 8, "top_category": "Shopping"}
+    transactions = [
+        {"date": "22 Nov 2026", "description": "Gift wrapping", "category": "Other", "amount": 150.0},
+        {"date": "18 Nov 2026", "description": "Dinner with friends", "category": "Food", "amount": 280.75},
+        {"date": "15 Nov 2026", "description": "New running shoes", "category": "Shopping", "amount": 2499.0},
+        {"date": "12 Nov 2026", "description": "Movie tickets", "category": "Entertainment", "amount": 600.0},
+        {"date": "8 Nov 2026", "description": "Pharmacy — vitamins", "category": "Health", "amount": 350.0},
+        {"date": "5 Nov 2026", "description": "Electricity bill", "category": "Bills", "amount": 1899.0},
+        {"date": "3 Nov 2026", "description": "Metro card recharge", "category": "Transport", "amount": 120.5},
+        {"date": "1 Nov 2026", "description": "Groceries for the week", "category": "Food", "amount": 450.0},
+    ]
+    categories = [
+        {"name": "Shopping", "amount": 2499.0},
+        {"name": "Bills", "amount": 1899.0},
+        {"name": "Food", "amount": 730.75},
+        {"name": "Entertainment", "amount": 600.0},
+        {"name": "Health", "amount": 350.0},
+        {"name": "Other", "amount": 150.0},
+        {"name": "Transport", "amount": 120.5},
+    ]
+    return render_template(
+        "profile.html",
+        user=user,
+        summary=summary,
+        transactions=transactions,
+        categories=categories,
+    )
 
 
 @app.route("/terms")
@@ -114,11 +154,6 @@ def privacy():
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
-
-@app.route("/profile")
-def profile():
-    return "Profile page — coming in Step 4"
-
 
 @app.route("/expenses/add")
 def add_expense():
